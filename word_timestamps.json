@@ -1,0 +1,129 @@
+{
+  "bring-a-vest-to-the-beach": [
+    { "word": "Bring", "start": 0.14, "end": 0.34 },
+    { "word": "a", "start": 0.34, "end": 0.43 },
+    { "word": "vest", "start": 0.43, "end": 0.79 },
+    { "word": "to", "start": 0.79, "end": 0.95 },
+    { "word": "the", "start": 0.95, "end": 1.09 },
+    { "word": "beach", "start": 1.09, "end": 1.54 }
+  ],
+  "the-van-is-very-big": [
+    { "word": "The", "start": 0.12, "end": 0.2 },
+    { "word": "van", "start": 0.2, "end": 0.44 },
+    { "word": "is", "start": 0.44, "end": 0.58 },
+    { "word": "very", "start": 0.58, "end": 0.91 },
+    { "word": "big", "start": 0.91, "end": 1.33 }
+  ],
+  "vote-for-the-best-boat": [
+    { "word": "Vote", "start": 0.2, "end": 0.42 },
+    { "word": "for", "start": 0.42, "end": 0.58 },
+    { "word": "the", "start": 0.58, "end": 0.7 },
+    { "word": "best", "start": 0.7, "end": 1.01 },
+    { "word": "boat", "start": 1.01, "end": 1.45 }
+  ],
+  "lock-the-back-door": [
+    { "word": "Lock", "start": 0.16, "end": 0.36 },
+    { "word": "the", "start": 0.36, "end": 0.48 },
+    { "word": "back", "start": 0.48, "end": 0.76 },
+    { "word": "door", "start": 0.76, "end": 1.15 }
+  ],
+  "put-the-cap-in-the-bag": [
+    { "word": "Put", "start": 0.12, "end": 0.28 },
+    { "word": "the", "start": 0.28, "end": 0.38 },
+    { "word": "cap", "start": 0.38, "end": 0.7 },
+    { "word": "in", "start": 0.7, "end": 0.81 },
+    { "word": "the", "start": 0.81, "end": 0.93 },
+    { "word": "bag", "start": 0.93, "end": 1.41 }
+  ],
+  "the-cat-sat-on-the-bed": [
+    { "word": "The", "start": 0.12, "end": 0.2 },
+    { "word": "cat", "start": 0.2, "end": 0.5 },
+    { "word": "sat", "start": 0.5, "end": 0.74 },
+    { "word": "on", "start": 0.74, "end": 0.87 },
+    { "word": "the", "start": 0.87, "end": 0.99 },
+    { "word": "bed", "start": 0.99, "end": 1.41 }
+  ],
+  "laura-likes-rice": [
+    { "word": "Laura", "start": 0.12, "end": 0.34 },
+    { "word": "likes", "start": 0.34, "end": 0.64 },
+    { "word": "rice", "start": 0.64, "end": 1.09 }
+  ],
+  "the-red-light-is-on": [
+    { "word": "The", "start": 0.12, "end": 0.22 },
+    { "word": "red", "start": 0.22, "end": 0.44 },
+    { "word": "light", "start": 0.44, "end": 0.72 },
+    { "word": "is", "start": 0.72, "end": 0.87 },
+    { "word": "on", "start": 0.87, "end": 1.29 }
+  ],
+  "turn-right-on-the-long-road": [
+    { "word": "Turn", "start": 0.14, "end": 0.36 },
+    { "word": "right", "start": 0.36, "end": 0.61 },
+    { "word": "on", "start": 0.61, "end": 0.75 },
+    { "word": "the", "start": 0.75, "end": 0.87 },
+    { "word": "long", "start": 0.87, "end": 1.15 },
+    { "word": "road", "start": 1.15, "end": 1.57 }
+  ],
+  "save-the-shoes-for-sunday": [
+    { "word": "Save", "start": 0.2, "end": 0.43 },
+    { "word": "the", "start": 0.43, "end": 0.55 },
+    { "word": "shoes", "start": 0.55, "end": 0.87 },
+    { "word": "for", "start": 0.87, "end": 1.05 },
+    { "word": "Sunday", "start": 1.05, "end": 1.62 }
+  ],
+  "she-sells-sea-shells": [
+    { "word": "She", "start": 0.16, "end": 0.3 },
+    { "word": "sells", "start": 0.3, "end": 0.62 },
+    { "word": "sea", "start": 0.62, "end": 0.81 },
+    { "word": "shells", "start": 0.81, "end": 1.29 }
+  ],
+  "sit-on-the-ships-seat": [
+    { "word": "Sit", "start": 0.22, "end": 0.4 },
+    { "word": "on", "start": 0.4, "end": 0.56 },
+    { "word": "the", "start": 0.56, "end": 0.68 },
+    { "word": "ship's", "start": 0.68, "end": 1.03 },
+    { "word": "seat", "start": 1.03, "end": 1.47 }
+  ],
+  "i-feel-it-will-fit": [
+    { "word": "I", "start": 0.12, "end": 0.18 },
+    { "word": "feel", "start": 0.18, "end": 0.42 },
+    { "word": "it", "start": 0.42, "end": 0.52 },
+    { "word": "will", "start": 0.52, "end": 0.74 },
+    { "word": "fit", "start": 0.74, "end": 1.21 }
+  ],
+  "please-sit-in-this-seat": [
+    { "word": "Please", "start": 0.14, "end": 0.42 },
+    { "word": "sit", "start": 0.42, "end": 0.62 },
+    { "word": "in", "start": 0.62, "end": 0.76 },
+    { "word": "this", "start": 0.76, "end": 0.97 },
+    { "word": "seat", "start": 0.97, "end": 1.39 }
+  ],
+  "the-sheep-is-on-the-ship": [
+    { "word": "The", "start": 0.12, "end": 0.2 },
+    { "word": "sheep", "start": 0.2, "end": 0.5 },
+    { "word": "is", "start": 0.5, "end": 0.64 },
+    { "word": "on", "start": 0.64, "end": 0.83 },
+    { "word": "the", "start": 0.83, "end": 0.95 },
+    { "word": "ship", "start": 0.95, "end": 1.37 }
+  ],
+  "i-think-the-ship-sank": [
+    { "word": "I", "start": 0.12, "end": 0.16 },
+    { "word": "think", "start": 0.16, "end": 0.36 },
+    { "word": "the", "start": 0.36, "end": 0.5 },
+    { "word": "ship", "start": 0.5, "end": 0.81 },
+    { "word": "sank", "start": 0.81, "end": 1.25 }
+  ],
+  "thank-you-for-the-thin-book": [
+    { "word": "Thank", "start": 0.12, "end": 0.32 },
+    { "word": "you", "start": 0.32, "end": 0.46 },
+    { "word": "for", "start": 0.46, "end": 0.62 },
+    { "word": "the", "start": 0.62, "end": 0.74 },
+    { "word": "thin", "start": 0.74, "end": 1.03 },
+    { "word": "book", "start": 1.03, "end": 1.43 }
+  ],
+  "three-thick-sandwiches-please": [
+    { "word": "Three", "start": 0.1, "end": 0.28 },
+    { "word": "thick", "start": 0.28, "end": 0.55 },
+    { "word": "sandwiches", "start": 0.55, "end": 1.13 },
+    { "word": "please", "start": 1.13, "end": 1.68 }
+  ]
+}
