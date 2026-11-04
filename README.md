@@ -37,6 +37,20 @@ pip install -r requirements.txt
 
 ## Usage
 
+### Desktop app
+
+```bash
+python gui.py
+```
+
+1. Choose **Add files...** or **Add folder...** to select your audio. Folders are searched recursively for `.mp3` files.
+2. Choose **Process**. The JSON appears in the window as each file finishes.
+3. Choose **Copy JSON** to copy all of it, or select part of the text and press Ctrl+C.
+
+The app doesn't save a file. Any files it can't process are listed when it finishes, and the rest are still aligned.
+
+### Command line
+
 Run with the default paths, which read from `sentences/` and write to `word_timestamps.json`:
 
 ```bash

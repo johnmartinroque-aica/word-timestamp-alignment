@@ -53,6 +53,12 @@ def viterbi(log_probs, tokens, blank):
     return spans
 
 
+def load_model():
+    processor = Wav2Vec2Processor.from_pretrained(MODEL_NAME)
+    model = Wav2Vec2ForCTC.from_pretrained(MODEL_NAME).eval()
+    return model, processor
+
+
 def align(model, processor, path):
     words = words_from_stem(path.stem)
     audio, _ = librosa.load(path, sr=SAMPLE_RATE, mono=True)
@@ -105,8 +111,7 @@ def main():
     parser.add_argument("--output", type=Path, default=Path("word_timestamps.json"))
     args = parser.parse_args()
 
-    processor = Wav2Vec2Processor.from_pretrained(MODEL_NAME)
-    model = Wav2Vec2ForCTC.from_pretrained(MODEL_NAME).eval()
+    model, processor = load_model()
 
     results = {}
     for path in sorted(args.input.rglob("*.mp3")):
