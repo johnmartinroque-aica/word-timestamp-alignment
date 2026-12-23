@@ -108,8 +108,30 @@ def format_json(results):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, default=Path("sentences"))
-    parser.add_argument("--output", type=Path, default=Path("word_timestamps.json"))
+    parser.add_argument("--output", type=Path, default=None)
+    manifest = parser.add_argument_group(
+        "manifest mode", "align the clips listed in an ATLAS audio manifest (see manifest_align.py)"
+    )
+    manifest.add_argument("--manifest", type=Path, help="manifest.json whose clips to align")
+    manifest.add_argument("--root", type=Path, help="folder the clip paths are relative to "
+                          "(default: the folder above the manifest's folder)")
+    manifest.add_argument("--kinds", help="comma-separated kinds, e.g. twister,word-example")
+    manifest.add_argument("--match", action="append", metavar="GLOB",
+                          help="only clip paths matching this pattern; repeat for several")
+    manifest.add_argument("--merge", action="store_true",
+                          help="keep clips already in --output that this run doesn't align")
     args = parser.parse_args()
+
+    if args.manifest:
+        if args.output is None:
+            parser.error("--output is required with --manifest")
+        from manifest_align import run
+
+        kinds = [k for k in args.kinds.split(",") if k.strip()] if args.kinds else None
+        run(args.manifest, args.root, args.output, kinds, args.match, args.merge)
+        return
+    if args.output is None:
+        args.output = Path("word_timestamps.json")
 
     model, processor = load_model()
 
