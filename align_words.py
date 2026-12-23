@@ -120,15 +120,21 @@ def main():
                           help="only clip paths matching this pattern; repeat for several")
     manifest.add_argument("--merge", action="store_true",
                           help="keep clips already in --output that this run doesn't align")
+    manifest.add_argument("--out-dir", type=Path,
+                          help="instead of --output, write one <folder>.json per clip folder here")
     args = parser.parse_args()
 
+    if args.out_dir and not args.manifest:
+        parser.error("--out-dir works only with --manifest")
     if args.manifest:
-        if args.output is None:
-            parser.error("--output is required with --manifest")
+        if (args.output is None) == (args.out_dir is None):
+            parser.error("--manifest needs exactly one of --output and --out-dir")
+        if args.out_dir and args.merge:
+            parser.error("--merge works only with --output")
         from manifest_align import run
 
         kinds = [k for k in args.kinds.split(",") if k.strip()] if args.kinds else None
-        run(args.manifest, args.root, args.output, kinds, args.match, args.merge)
+        run(args.manifest, args.root, args.output, kinds, args.match, args.merge, out_dir=args.out_dir)
         return
     if args.output is None:
         args.output = Path("word_timestamps.json")

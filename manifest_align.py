@@ -406,11 +406,29 @@ def format_json(results):
     return "{\n" + ",\n".join(clips) + "\n}\n"
 
 
-def run(manifest_path, root, output, kinds=None, patterns=None, merge=False, model_and_processor=None):
-    manifest_path, output = Path(manifest_path), Path(output)
+def group_by_folder(results):
+    """Split results into {folder name: results}, using each clip path's parent folder."""
+    groups = {}
+    for clip, entry in results.items():
+        groups.setdefault(clip.split("/")[-2], {})[clip] = entry
+    return groups
+
+
+def run(manifest_path, root, output=None, kinds=None, patterns=None, merge=False,
+        model_and_processor=None, out_dir=None):
+    """Align the chosen clips and write them to one file (output) or one file per folder (out_dir)."""
+    if (output is None) == (out_dir is None):
+        raise SystemExit("Give exactly one of --output and --out-dir.")
+    if out_dir is not None and merge:
+        raise SystemExit("--merge works only with --output.")
+    manifest_path = Path(manifest_path)
+    output = Path(output) if output is not None else None
+    out_dir = Path(out_dir) if out_dir is not None else None
     root = Path(root) if root else manifest_path.resolve().parent.parent
-    if output.resolve() == manifest_path.resolve() or output.suffix.lower() == ".mp3":
+    if output is not None and (output.resolve() == manifest_path.resolve() or output.suffix.lower() == ".mp3"):
         raise SystemExit(f"Refusing to write to {output}: choose a separate .json file.")
+    if out_dir is not None and out_dir.suffix.lower() in (".json", ".mp3"):
+        raise SystemExit(f"--out-dir must be a folder, not {out_dir}.")
 
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     chosen = select_clips(manifest, kinds, patterns)
@@ -449,10 +467,18 @@ def run(manifest_path, root, output, kinds=None, patterns=None, merge=False, mod
             failures.append((clip, f"{type(error).__name__}: {error}"))
             print(f"[{index}/{len(chosen)}] FAILED {clip}: {type(error).__name__}: {error}")
 
-    output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(format_json(results), encoding="utf-8")
     aligned = len(chosen) - len(failures)
-    print(f"\nWrote {len(results)} clip(s) to {output} ({aligned} aligned this run)")
+    if output is not None:
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(format_json(results), encoding="utf-8")
+        print(f"\nWrote {len(results)} clip(s) to {output} ({aligned} aligned this run)")
+    else:
+        # One file per folder that has at least one aligned clip; an existing file is replaced.
+        out_dir.mkdir(parents=True, exist_ok=True)
+        groups = group_by_folder(results)
+        for folder, folder_results in groups.items():
+            (out_dir / f"{folder}.json").write_text(format_json(folder_results), encoding="utf-8")
+        print(f"\nWrote {len(groups)} file(s) with {len(results)} clip(s) to {out_dir}")
 
     if flagged:
         print(f"\nLow confidence, check by ear ({len(flagged)}):")
